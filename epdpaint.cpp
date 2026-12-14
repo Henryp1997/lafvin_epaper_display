@@ -157,6 +157,27 @@ void Paint::DrawStringAt(int x, int y, const char* text, sFONT* font, int colore
 }
 
 /**
+* @brief: Displays a string stored in program memory (Flash)
+*/
+void Paint::DrawStringAt_P(int x, int y, PGM_P text, sFONT* font, int colored) {
+    unsigned int counter = 0;
+    int refcolumn = x;
+
+    /* Send the string character by character on EPD */
+    while (pgm_read_byte(text) != 0) {
+        /* Display one character on EPD */
+        DrawCharAt(refcolumn, y, pgm_read_byte(text), font, colored);
+
+        /* Advance the column position */
+        refcolumn += font->Width;
+
+        /* Point to the next character */
+        text++;
+        counter++;
+    }
+}
+
+/**
 *  @brief: this draws a line on the frame buffer
 */
 void Paint::DrawLine(int x0, int y0, int x1, int y1, int colored) {
