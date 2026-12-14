@@ -122,7 +122,6 @@ while True:
         if draw_watermark:
             buffer_data[-1][1] += [i for i in f"{' '*(buffer_nchars[1] - len(buffer_data[-1][1]) - 2)}Pr"]
         for buffer in (0, 1):
-            print(buffer_data[-1][buffer])
             draw_buffer_chars(
                 surf, buffer, -1, buffer_data,
                 x=char_start[0] + (sum(buffer_nchars[:buffer])) * char_width,
