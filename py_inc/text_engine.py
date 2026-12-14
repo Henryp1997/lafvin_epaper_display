@@ -100,6 +100,7 @@ def output_cpp_code_to_file(
             return
 
     include = [
+        "#include <avr/pgmspace.h>\n",
         "#include \"epd2in13_V4.h\"\n",
         "#include \"epdpaint.h\"\n\n",
     ]
@@ -110,6 +111,9 @@ def output_cpp_code_to_file(
     func_sig = f"void {func_name}(Paint& paint, Epd& epd, unsigned char* image) {{\n"
     code += func_sig
 
+    # Write each line's data for each buffer 1-4. Use PSTR to place 
+    # strings in flash memory instead of RAM, as the Arduino does not
+    # have sufficient RAM to store more than a couple of lines
     for buffer in range(4):
         code += f"  // Draw buffer {buffer}\n"
         code += "  paint.Clear(UNCOLORED);\n"
@@ -117,7 +121,7 @@ def output_cpp_code_to_file(
         for line_num, line in enumerate(buffer_data):
             y = char_start[0] + line_num * line_spacing # Offset y by line spacing
             this_line_data = "".join(line[buffer])
-            code += f"  paint.DrawStringAt({x}, {y}, \"{this_line_data}\", &Font12, COLORED);\n"
+            code += f"  paint.DrawStringAt_P({x}, {y}, PSTR(\"{this_line_data}\"), &Font12, COLORED);\n"
         code += "  epd.Display1(image);\n\n"
     code += "}\n"
 

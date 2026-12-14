@@ -43,7 +43,7 @@ def get_new_message_idx(current_idx):
 
 ### Simulation loop
 j = 0
-advance_in_order = False
+advance_in_order = True
 output_message = True
 draw_watermark = True
 message_idx = 0      # Index of message in `messages` list
@@ -117,11 +117,15 @@ while True:
 
     if isinstance(current_message, (tuple, list)):
         # Draw a page number
-        buffer_data[-1][0] = [i for i in f"Page {message_page_idx + 1} of {len(messages[message_idx])}"]
-        for buffer in (0,):
+        buffer_data[-1][0] = [i for i in f"Page {message_page_idx + 1} o"]
+        buffer_data[-1][1] = [i for i in f"f {len(messages[message_idx])}"]
+        if draw_watermark:
+            buffer_data[-1][1] += [i for i in f"{' '*(buffer_nchars[1] - len(buffer_data[-1][1]) - 2)}Pr"]
+        for buffer in (0, 1):
+            print(buffer_data[-1][buffer])
             draw_buffer_chars(
                 surf, buffer, -1, buffer_data,
-                x=char_start[0],
+                x=char_start[0] + (sum(buffer_nchars[:buffer])) * char_width,
                 y=char_start[1] + (nlines - 1) * (char_height + line_separation)
             )
 
