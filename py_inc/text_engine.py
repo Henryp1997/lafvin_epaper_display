@@ -62,29 +62,8 @@ def draw_buffer_chars(
         y += line * line_spacing
 
     chars = buffer_data[line][buffer]
-
     if chars and buffer == 0:
-        if chars[0] == " " and not all(i == " " for i in chars):
-            # Line starts with empty space
-            # Need to remove the leading space and shuffle
-            # all proceeding buffer data back by one character
-            for next_line in range(line, nlines):
-                for next_buffer in range(4):
-                    current_chars = buffer_data[next_line][next_buffer]
-                    if next_buffer != 3:
-                        proceed_chars = buffer_data[next_line][next_buffer + 1]
-                    else:
-                        proceed_chars = []
-                        if next_line + 1 < nlines:
-                            proceed_chars = buffer_data[next_line + 1][0]
-
-                    if proceed_chars:
-                        current_chars = current_chars[1:] + [proceed_chars[0]]
-                        buffer_data[next_line][next_buffer] = current_chars
-                    else:
-                        # No characters proceeding this line/buffer. Since the first char
-                        # has already been moved backwards, we must remove it from here
-                        buffer_data[next_line][next_buffer] = current_chars[1:]
+        _remove_space_first_char(line, chars, buffer_data)
 
     chars = buffer_data[line][buffer]
     if len(chars) < buffer_nchars[buffer]:
@@ -166,3 +145,28 @@ def output_cpp_code_to_file(
             for inc in include:
                 f.write(inc)
         f.write(code)
+
+
+def _remove_space_first_char(line, chars, buffer_data) -> None:
+    """ If buffer 0 starts with a space, reshuffle all proceeding buffer data backwards """
+    if chars[0] == " " and not all(i == " " for i in chars):
+        # Line starts with empty space
+        # Need to remove the leading space and shuffle
+        # all proceeding buffer data back by one character
+        for next_line in range(line, nlines):
+            for next_buffer in range(4):
+                current_chars = buffer_data[next_line][next_buffer]
+                if next_buffer != 3:
+                    proceed_chars = buffer_data[next_line][next_buffer + 1]
+                else:
+                    proceed_chars = []
+                    if next_line + 1 < nlines:
+                        proceed_chars = buffer_data[next_line + 1][0]
+
+                if proceed_chars:
+                    current_chars = current_chars[1:] + [proceed_chars[0]]
+                    buffer_data[next_line][next_buffer] = current_chars
+                else:
+                    # No characters proceeding this line/buffer. Since the first char
+                    # has already been moved backwards, we must remove it from here
+                    buffer_data[next_line][next_buffer] = current_chars[1:]
