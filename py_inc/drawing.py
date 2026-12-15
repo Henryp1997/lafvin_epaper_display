@@ -3,7 +3,7 @@ import numpy as np
 from py_inc.consts import *
 
 
-class Cell():
+class Pixel():
     def __init__(
         self,
         surface: pg.Surface,
@@ -81,13 +81,13 @@ def draw_unusable_pixels_on_top(
     # Mask out the top unusable_pixels_y rows of pixels (won't use these)
     for y in range(unusable_pixels_y):
         for x in range(epd_res_x):
-            Cell(
+            Pixel(
                 surface, position=(x, y), pixel_size=pixel_size, colour=colour
             )
 
     # Mask out a 1 pixel column on the left
     for y in range(epd_res_y):
         for x in range(unusable_pixels_x):
-            Cell(
+            Pixel(
                 surface, position=(x, y), pixel_size=pixel_size, colour=colour
             )

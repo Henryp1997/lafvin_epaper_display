@@ -1,5 +1,5 @@
 epd_res_x, epd_res_y = 250, 132
-pixel_size = 3 # Size of the EPD pixels in simulation pixels
+pixel_size = 5 # Size of the EPD pixels in simulation pixels
 num_lines_x = epd_res_x + 2
 num_lines_y = epd_res_y + 2
 char_width = 7       # Width of a character in font12 of the EPD driver

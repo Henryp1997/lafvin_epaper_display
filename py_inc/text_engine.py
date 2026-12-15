@@ -1,6 +1,6 @@
 from pathlib import Path
 import pygame as pg
-from py_inc.drawing import Cell
+from py_inc.drawing import Pixel
 from py_inc.consts import *
 from py_inc.font12 import font12
 HERE = Path(__file__).parent
@@ -75,7 +75,7 @@ def draw_buffer_chars(
             for j, state in enumerate(row):
                 c = colour if state else "WHITE"
                 xpos, ypos = x + j, y + i
-                Cell(
+                Pixel(
                     surface, position=(xpos, ypos), pixel_size=pixel_size, colour=c
                 )
         x += char_width

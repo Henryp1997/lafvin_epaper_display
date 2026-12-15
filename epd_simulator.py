@@ -3,7 +3,7 @@ from pathlib import Path
 import pygame as pg
 from pygame.locals import QUIT, MOUSEBUTTONDOWN
 from py_inc.drawing import (
-    Cell, draw_usuable_region_border,
+    Pixel, draw_usuable_region_border,
     draw_grid_lines, draw_unusable_pixels_on_top
 )
 from py_inc.text_engine import draw_string, draw_buffer_chars, output_cpp_code_to_file
@@ -70,7 +70,7 @@ while True:
             if click_pos[1] <= (num_lines_y - 1) * pixel_size: # clicked in grid region
                 x = int(click_pos[0] / pixel_size)
                 y = int(click_pos[1] / pixel_size)
-                square = Cell(surf, position=(x, y), pixel_size=pixel_size)
+                square = Pixel(surf, position=(x, y), pixel_size=pixel_size)
         if event.type == pg.KEYDOWN:
             if event.key == pg.K_SPACE:
                 # Pressed space. Advance message to next page if in a multi-page message or a random next message
