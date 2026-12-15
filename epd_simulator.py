@@ -7,7 +7,7 @@ from py_inc.drawing import (
     draw_grid_lines, draw_unusable_pixels_on_top
 )
 from py_inc.text_engine import draw_string, draw_buffer_chars, output_cpp_code_to_file
-from py_inc.messages_ import messages, func_names
+from py_inc.messages import messages, func_names
 from py_inc.consts import *
 HERE = Path(__file__).parent
 
