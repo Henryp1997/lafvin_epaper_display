@@ -116,8 +116,8 @@ def output_cpp_code_to_file(
     ]
     if write_mode == "w":
         code = "#define COLORED     0\n#define UNCOLORED   1\n"
-        code += f"static const char BLANK_LINE_BUF0[] PROGMEM = \"{' '*buffer_nchars[0]}\"\n"
-        code += f"static const char BLANK_LINE[] PROGMEM = \"{' '*buffer_nchars[1]}\"\n\n"
+        code += f"static const char BLANK_LINE_BUF0[] PROGMEM = \"{' '*buffer_nchars[0]}\";\n"
+        code += f"static const char BLANK_LINE[] PROGMEM = \"{' '*buffer_nchars[1]}\";\n\n"
     else:
         code = ""
     func_sig = f"void {func_name}(Paint& paint, Epd& epd, unsigned char* image) {{\n"
