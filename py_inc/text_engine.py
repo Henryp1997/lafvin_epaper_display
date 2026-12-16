@@ -115,7 +115,9 @@ def output_cpp_code_to_file(
         "#include \"epdpaint.h\"\n\n",
     ]
     if write_mode == "w":
-        code = "#define COLORED     0\n#define UNCOLORED   1\n\n"
+        code = "#define COLORED     0\n#define UNCOLORED   1\n"
+        code += f"static const char BLANK_LINE_BUF0[] PROGMEM = \"{' '*buffer_nchars[0]}\"\n"
+        code += f"static const char BLANK_LINE[] PROGMEM = \"{' '*buffer_nchars[1]}\"\n\n"
     else:
         code = ""
     func_sig = f"void {func_name}(Paint& paint, Epd& epd, unsigned char* image) {{\n"
@@ -130,8 +132,13 @@ def output_cpp_code_to_file(
         x = char_start[0] if buffer == 0 else 0
         for line_num, line in enumerate(buffer_data):
             y = char_start[0] + line_num * line_spacing # Offset y by line spacing
-            this_line_data = "".join(line[buffer])
-            code += f"  paint.DrawStringAt_P({x}, {y}, PSTR(\"{this_line_data}\"), &Font12, COLORED);\n"
+            
+            this_data = f"PSTR(\"{"".join(line[buffer])}\")"
+            if line[buffer] == [" "] * buffer_nchars[buffer]:
+                # Buffer of space characters. Just write the PROGMEM BLANK_LINE variable instead
+                this_data = "BLANK_LINE_BUF0" if buffer == 0 else "BLANK_LINE"
+
+            code += f"  paint.DrawStringAt_P({x}, {y}, {this_data}, &Font12, COLORED);\n"
         code += "  epd.Display1(image);\n\n"
     code += "}\n"
 
