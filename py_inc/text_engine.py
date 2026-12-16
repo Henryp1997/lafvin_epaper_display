@@ -8,7 +8,8 @@ HERE = Path(__file__).parent
 
 def draw_string(
     surface: pg.Surface,
-    string: str
+    string: str,
+    remove_spaces_first_char: bool = True
 ):
     """
     Wrapper for abstracting out the details of drawing strings
@@ -36,7 +37,10 @@ def draw_string(
 
     # Draw strings in buffer data
     for line in range(nlines):
-        draw_buffer_chars(surface, 0, line, buffer_data, colour="RED")
+        draw_buffer_chars(
+            surface, 0, line, buffer_data, colour="RED",
+            remove_spaces_first_char=remove_spaces_first_char
+        )
         draw_buffer_chars(surface, 1, line, buffer_data)
         draw_buffer_chars(surface, 2, line, buffer_data, colour="BLUE")
         draw_buffer_chars(surface, 3, line, buffer_data)
@@ -51,7 +55,8 @@ def draw_buffer_chars(
     buffer_data: str,
     colour: str = "BLACK",
     x: int | None = None,
-    y: int | None = None
+    y: int | None = None,
+    remove_spaces_first_char: bool = True
 ):
     """ Draw individual characters in the given line and buffer to the screen """
     if None in (x, y):
@@ -62,8 +67,9 @@ def draw_buffer_chars(
         y += line * line_spacing
 
     chars = buffer_data[line][buffer]
-    if chars and buffer == 0:
-        _remove_space_first_char(line, chars, buffer_data)
+    if remove_spaces_first_char:
+        if chars and buffer == 0:
+            _remove_space_first_char(line, chars, buffer_data)
 
     chars = buffer_data[line][buffer]
     if len(chars) < buffer_nchars[buffer]:

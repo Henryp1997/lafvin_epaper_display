@@ -7,7 +7,7 @@ from py_inc.drawing import (
     draw_grid_lines, draw_unusable_pixels_on_top
 )
 from py_inc.text_engine import draw_string, draw_buffer_chars, output_cpp_code_to_file
-from py_inc.messages import messages, func_names
+from py_inc.messages import messages, func_names, should_remove_space
 from py_inc.consts import *
 HERE = Path(__file__).parent
 
@@ -99,8 +99,13 @@ while True:
         string_to_write = current_message[message_page_idx]
     else:
         string_to_write = current_message
-    
-    buffer_data = draw_string(surf, string_to_write)
+
+    func_name = func_names[message_idx] # C++ function name
+
+    buffer_data = draw_string(
+        surf, string_to_write,
+        remove_spaces_first_char=should_remove_space.get(func_name, True)
+    )
 
     if message_idx != 0 and draw_watermark:
         # Draw a "Press the button..." watermark
@@ -129,7 +134,6 @@ while True:
             )
 
     if output_message:
-        func_name = func_names[message_idx]
         if isinstance(current_message, (tuple, list)):
             func_name = f"{func_name}{message_page_idx}"
         output_cpp_code_to_file(
