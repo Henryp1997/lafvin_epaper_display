@@ -4,3 +4,6 @@ messages = [
 func_names = [
     "helloWorld"
 ]
+should_remove_space = {
+
+}
